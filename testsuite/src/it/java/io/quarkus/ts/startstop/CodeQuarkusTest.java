@@ -96,7 +96,7 @@ public class CodeQuarkusTest {
             appendln(whatIDidReport, "# " + cn + ", " + mn);
             appendln(whatIDidReport, (new Date()).toString());
             LOGGER.info("Downloading...");
-            appendln(whatIDidReport, "Download URL: " + download(extensions, zipFile, 17));
+            appendln(whatIDidReport, "Download URL: " + download(extensions, zipFile, 21));
             LOGGER.info("Unzipping...");
             unzipLog = unzip(zipFile, GEN_BASE_DIR);
             if (StringUtils.isBlank(System.getProperty("gh.actions"))) {
@@ -226,11 +226,6 @@ public class CodeQuarkusTest {
     @Test
     public void mixExtensions(TestInfo testInfo) throws Exception {
         testRuntime(testInfo, mixedEx.get(0).subList(0, Math.min(20, mixedEx.get(0).size())), MvnCmds.MVNW_DEV);
-    }
-
-    @Test
-    public void java17BasedProject(TestInfo testInfo) throws Exception {
-        checkJavaVersion(testInfo, 17);
     }
 
     @Test

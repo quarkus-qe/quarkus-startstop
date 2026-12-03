@@ -342,7 +342,7 @@ public class Commands {
      *
      * @param extensions         collection of extension codes, @See {@link io.quarkus.ts.startstop.utils.CodeQuarkusExtensions}
      * @param destinationZipFile path where the zip file will be written
-     * @param javaVersion        Java version used in generated project (17 or 21)
+     * @param javaVersion        Java version used in generated project (21 or 25)
      * @return the actual URL used for audit and logging purposes
      * @throws IOException
      */

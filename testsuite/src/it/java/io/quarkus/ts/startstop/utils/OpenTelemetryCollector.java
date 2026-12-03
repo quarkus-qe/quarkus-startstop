@@ -24,7 +24,7 @@ public class OpenTelemetryCollector implements UnitTestResource {
     private static final String HELLO_ENDPOINT_OPERATION_NAME = "GET /hello";
     private static final String GET_HELLO_INVOCATION_NOT_TRACED = HELLO_ENDPOINT_OPERATION_NAME + " invocation not traced";
     /**
-     * If you change this port, you must also change respective 'quarkus.otel.exporter.otlp.traces.endpoint' value.
+     * If you change this port, you must also change respective 'quarkus.otel.exporter.otlp.endpoint' value.
      */
     private static final int OTEL_COLLECTOR_PORT = 4317;
     private static final int WEB_ENDPOINT = 16686; // Can be changed to anything, currently is the same as Jaeger.

@@ -113,7 +113,7 @@ public class CodeQuarkusIbmSiteTest {
 
         String javaVersionText = javaVersionSelect.textContent();
         assertTrue(javaVersionText.contains("21"), "Java 21 is missing in java version select! javaVersionText: " + javaVersionText);
-        assertTrue(javaVersionText.contains("17"), "Java 17 is missing in java version select! javaVersionText: " + javaVersionText);
+        assertTrue(javaVersionText.contains("25"), "Java 25 is missing in java version select! javaVersionText: " + javaVersionText);
     }
 
     @Test
