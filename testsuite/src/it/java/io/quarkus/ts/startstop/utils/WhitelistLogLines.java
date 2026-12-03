@@ -12,8 +12,6 @@ public enum WhitelistLogLines {
             Pattern.compile(".*errorprone.*"),
             // https://github.com/quarkusio/quarkus/pull/28810
             Pattern.compile(".*Stream is closed, ignoring and trying to continue.*"),
-            // To be able to run on Quarkus < 3.2 which does not support analytics
-            Pattern.compile(".*Unrecognized configuration key \"quarkus.analytics.disabled\" was provided.*"),
             // arquillian-bom has wrong sha1 and md5sum, discussed with jfang who uploaded it, there is nothing he can do about it
             Pattern.compile(".*Checksum validation failed, expected 2811ba27a71a8bda0602161ffe2f6e1429da8068 but is 36257165a0945753efb3f9d473d86c6f4c6c6f6e.*"),
             Pattern.compile(".*Could not validate integrity of download from https://repo.maven.apache.org/maven2/org/jboss/arquillian/arquillian-bom/1.7.0.Final/arquillian-bom-1.7.0.Final.pom.*"),
@@ -21,7 +19,7 @@ public enum WhitelistLogLines {
             // netty 4 which doesn't have the relevant native config in the lib. See https://github.com/netty/netty/pull/13596
             Pattern.compile(".*Warning: Please re-evaluate whether any experimental option is required, and either remove or unlock it\\..*"),
             Pattern.compile(".*Warning: The option '-H:ReflectionConfigurationResources=META-INF/native-image/io\\.netty/netty-transport/reflection-config\\.json' is experimental and must be enabled via.*"),
-            Pattern.compile(".*Unrecognized configuration key \"quarkus.version\" was provided.*"),
+            Pattern.compile(".*Unrecognized configuration property quarkus.version provided.*"),
             ///////////////////////
             // OpenJDK 25 support
             ///////////////////////
@@ -48,6 +46,11 @@ public enum WhitelistLogLines {
             Pattern.compile(".*The Maven extensions for the Quarkus Maven plugin are not enabled for this build.*"),
             // TODO remove this when https://github.com/quarkusio/quarkus/issues/41016#issuecomment-3847062608 is fixed
             Pattern.compile(".*Option 'DynamicProxyConfigurationResources' is deprecated and might be removed in a future release.*"),
+            // https://github.com/quarkusio/quarkus/issues/57727
+            Pattern.compile(".*Artifact.*does not have a defined module name.*"),
+            // https://github.com/quarkusio/quarkus/issues/59427
+            Pattern.compile(".*Unknown module: io.vertx.core.*"),
+            Pattern.compile(".*Unknown module: io.quarkus.resteasy.reactive.client.*"),
     }),
     FULL_MICROPROFILE(new Pattern[]{
             // Some artifacts names...
@@ -63,7 +66,7 @@ public enum WhitelistLogLines {
             // netty 4 which doesn't have the relevant native config in the lib. See https://github.com/netty/netty/pull/13596
             Pattern.compile(".*Warning: Please re-evaluate whether any experimental option is required, and either remove or unlock it\\..*"),
             Pattern.compile(".*Warning: The option '-H:ReflectionConfigurationResources=META-INF/native-image/io\\.netty/netty-transport/reflection-config\\.json' is experimental and must be enabled via.*"),
-            Pattern.compile(".*Unrecognized configuration key \"quarkus.version\" was provided.*"),
+            Pattern.compile(".*Unrecognized configuration property quarkus.version provided.*"),
             ///////////////////////
             // OpenJDK 25 support
             ///////////////////////
@@ -92,13 +95,22 @@ public enum WhitelistLogLines {
             Pattern.compile(".*Option 'DynamicProxyConfigurationResources' is deprecated and might be removed in a future release.*"),
             // TODO remove this when https://github.com/quarkusio/quarkus/issues/55855 is fixed
             Pattern.compile(".*OpenTelemetry API usage issue detected.*"),
+            // https://github.com/quarkusio/quarkus/issues/57727
+            Pattern.compile(".*Artifact.*does not have a defined module name.*"),
+            // Needed due to new warning when opentelemetry and micrometer are active and used together
+            Pattern.compile(".*Redundant metrics collection detected.*"),
+            Pattern.compile(".*This Gauge has been already registered.*"),
+            // https://github.com/quarkusio/quarkus/issues/59427
+            Pattern.compile(".*Unknown module: io.vertx.core.*"),
+            Pattern.compile(".*Unknown module: io.quarkus.resteasy.reactive.client.*"),
+
     }),
     GENERATED_SKELETON(new Pattern[]{
             // Harmless warning
             Pattern.compile(".*The Agroal dependency is present but no JDBC datasources have been defined.*"),
             Pattern.compile(".*The Datasource Reactive dependency is present but no Reactive datasources have been defined.*"),
             // Due to our not exactly accurate application.properties, these expected warnings occur...
-            Pattern.compile(".*Unrecognized configuration key[ \\\\\"]*(" +
+            Pattern.compile(".*Unrecognized configuration property (" +
                     "quarkus.oidc.auth-server-url|" +
                     "quarkus.oidc.client-id|" +
                     "quarkus.oidc-client.auth-server-url|" +
@@ -107,7 +119,7 @@ public enum WhitelistLogLines {
                     "quarkus.oidc-client.discovery-enabled|" +
                     "quarkus.smallrye-jwt.enabled|" +
                     "quarkus.devservices.enabled|" +
-                    ")[ \\\\\"]*was provided.*"),
+                    ") provided.*"),
             // Some artifacts names...
             Pattern.compile(".*maven-error-diagnostics.*"),
             Pattern.compile(".*errorprone.*"),
@@ -185,15 +197,15 @@ public enum WhitelistLogLines {
             Pattern.compile(".*WARNING: Please consider reporting this to the maintainers of class com\\.google\\.inject\\.internal\\.aop\\.HiddenClassDefiner.*"),
             Pattern.compile(".*WARNING: sun\\.misc\\.Unsafe::staticFieldBase will be removed in a future release.*"),
             // Remove when https://github.com/quarkusio/quarkus/issues/51556 is fixed
-            Pattern.compile(".*Unrecognized configuration key \"quarkus.messaging.incoming.words-in.auto.offset.reset\" was provided.*"),
+            Pattern.compile(".*Unrecognized configuration property quarkus.messaging.incoming.words-in.auto.offset.reset provided.*"),
             // TODO remove this when https://github.com/quarkusio/quarkus/issues/51990#issuecomment-3846976974 is fixed
             Pattern.compile(".*The Maven extensions for the Quarkus Maven plugin are not enabled for this build.*"),
             // TODO remove this when https://github.com/quarkusio/quarkus/issues/41016#issuecomment-3847062608 is fixed
             Pattern.compile(".*Option 'DynamicProxyConfigurationResources' is deprecated and might be removed in a future release.*"),
             // Needed because of early init of infinispan-client done in https://github.com/quarkusio/quarkus/pull/52142
             Pattern.compile(".*ISPN004001: Could not find 'hotrod-client.properties' file in classpath, using defaults.*"),
-            Pattern.compile(".*Unrecognized configuration key \"quarkus.infinispan-client.hosts\" was provided.*"),
-            Pattern.compile(".*Unrecognized configuration key \"quarkus.infinispan-client.username\" was provided.*"),
+            Pattern.compile(".*Unrecognized configuration property quarkus.infinispan-client.hosts provided.*"),
+            Pattern.compile(".*Unrecognized configuration property quarkus.infinispan-client.username provided.*"),
             // TODO remove this when https://github.com/quarkiverse/quarkus-mcp-server/issues/641 is fixed
             Pattern.compile(".*Cross-Origin Resource Sharing \\(CORS\\) filter must be enabled for Streamable HTTP MCP server endpoints.*"),
             // GH Actions Windows runners and Netty DNS config warning
@@ -215,6 +227,19 @@ public enum WhitelistLogLines {
             Pattern.compile(".*WARNING: Restricted methods will be blocked in a future release unless native access is enabled.*"),
             // todo remove when https://redhat.atlassian.net/browse/QUARKUS-9314 is fixed
             Pattern.compile(".*CycloneDxSbomGenerator] Failed to resolve the effective model of the bundled component.*"),
+            // https://github.com/quarkusio/quarkus/issues/57727
+            Pattern.compile(".*Artifact.*does not have a defined module name.*"),
+            // https://github.com/quarkusio/quarkus/issues/58780
+            Pattern.compile(".*Detected a split package usage which is considered a bad practice and should be avoide.*"),
+            // https://github.com/quarkusio/quarkus/issues/59084
+            Pattern.compile(".*Could not remove configured resources from the following artifacts.*HttpClient\\$Factory.*"),
+            // Needed as devservices are disabled so Opentelemetry can't connect to export (Jaeger) instance
+            Pattern.compile(".*Failed to export logs. The request could not be executed. Full error message: Connection refuse.*"),
+            Pattern.compile(".*Failed to export metrics. The request could not be executed. Full error message: Connection refused.*"),
+            // Needed due to new warning when opentelemetry and micrometer are active and used together
+            Pattern.compile(".*Redundant metrics collection detected.*"),
+            Pattern.compile(".*This Gauge has been already registered.*"),
+            Pattern.compile(".*Too many log messages detected. Will only log 1 time\\(s\\) per minute from now on.*"),
     }),
     // Quarkus is not being gratefully shutdown in Windows when running in Dev mode.
     // Reported by https://github.com/quarkusio/quarkus/issues/14647.
