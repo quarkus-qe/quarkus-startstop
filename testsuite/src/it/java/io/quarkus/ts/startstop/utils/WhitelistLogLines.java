@@ -215,6 +215,10 @@ public enum WhitelistLogLines {
             Pattern.compile(".*WARNING: Restricted methods will be blocked in a future release unless native access is enabled.*"),
             // https://github.com/quarkusio/quarkus/issues/57727
             Pattern.compile(".*Artifact.*does not have a defined module name.*"),
+            // https://github.com/quarkusio/quarkus/issues/58780
+            Pattern.compile(".*Detected a split package usage which is considered a bad practice and should be avoide.*"),
+            // https://github.com/quarkusio/quarkus/issues/59084
+            Pattern.compile(".*Could not remove configured resources from the following artifacts.*HttpClient\\$Factory.*"),
     }),
     // Quarkus is not being gratefully shutdown in Windows when running in Dev mode.
     // Reported by https://github.com/quarkusio/quarkus/issues/14647.
