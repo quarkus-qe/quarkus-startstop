@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [ 17 ]
+        java: [ 21 ]
     steps:
       - uses: actions/checkout@v5
       - name: Install JDK {{ matrix.java }}
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [ 17, 25 ]
+        java: [ 21, 25 ]
     steps:
       - uses: actions/checkout@v5
       - name: Install JDK {{ matrix.java }}
@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java: [ 17, 25 ]
+        java: [ 21, 25 ]
     steps:
       - uses: actions/checkout@v5
       - name: Install JDK {{ matrix.java }}
@@ -140,7 +140,7 @@ jobs:
     runs-on: windows-latest
     strategy:
       matrix:
-        java: [ 17, 25 ]
+        java: [ 21, 25 ]
     steps:
       - uses: actions/checkout@v5
       - name: Install JDK {{ matrix.java }}
