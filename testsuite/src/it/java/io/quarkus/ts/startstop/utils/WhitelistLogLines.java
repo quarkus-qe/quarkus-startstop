@@ -48,6 +48,8 @@ public enum WhitelistLogLines {
             Pattern.compile(".*The Maven extensions for the Quarkus Maven plugin are not enabled for this build.*"),
             // TODO remove this when https://github.com/quarkusio/quarkus/issues/41016#issuecomment-3847062608 is fixed
             Pattern.compile(".*Option 'DynamicProxyConfigurationResources' is deprecated and might be removed in a future release.*"),
+            // https://github.com/quarkusio/quarkus/issues/57727
+            Pattern.compile(".*Artifact.*does not have a defined module name.*"),
     }),
     FULL_MICROPROFILE(new Pattern[]{
             // Some artifacts names...
@@ -92,6 +94,8 @@ public enum WhitelistLogLines {
             Pattern.compile(".*Option 'DynamicProxyConfigurationResources' is deprecated and might be removed in a future release.*"),
             // TODO remove this when https://github.com/quarkusio/quarkus/issues/55855 is fixed
             Pattern.compile(".*OpenTelemetry API usage issue detected.*"),
+            // https://github.com/quarkusio/quarkus/issues/57727
+            Pattern.compile(".*Artifact.*does not have a defined module name.*"),
     }),
     GENERATED_SKELETON(new Pattern[]{
             // Harmless warning
