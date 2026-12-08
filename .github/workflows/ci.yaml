@@ -93,7 +93,8 @@ jobs:
           cache: 'maven'
       - name: Build with Maven
         run: |
-          mvn -V -B --no-transfer-progress -s .github/mvn-settings.xml clean verify -Ptestsuite -DincludeTags=codequarkus -Dgh.actions
+          mvn -V -B --no-transfer-progress -s .github/mvn-settings.xml clean verify -Ptestsuite -DincludeTags=codequarkus -Dgh.actions \
+            -Dcode.quarkus.url=https://code.quarkus.redhat.com/
       - name: Zip Artifacts
         if: failure()
         run: |
@@ -121,7 +122,8 @@ jobs:
           cache: 'maven'
       - name: Build with Maven
         run: |
-          mvn -V -B --no-transfer-progress -s .github/mvn-settings.xml clean verify -Ptestsuite,ibm -DincludeTags=codequarkus -Dgh.actions
+          mvn -V -B --no-transfer-progress -s .github/mvn-settings.xml clean verify -Ptestsuite,ibm -DincludeTags=codequarkus -Dgh.actions \
+            -Dcode.quarkus.url=https://code.quarkus.ibm.com/
       - name: Zip Artifacts
         if: failure()
         run: |
