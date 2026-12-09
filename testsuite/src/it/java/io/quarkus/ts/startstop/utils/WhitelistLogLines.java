@@ -213,6 +213,8 @@ public enum WhitelistLogLines {
             Pattern.compile(".*java.lang.foreign.SymbolLookup::libraryLookup has been called by org.aesh.terminal.tty.impl.WinConsoleNative.*"),
             Pattern.compile(".*WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module.*"),
             Pattern.compile(".*WARNING: Restricted methods will be blocked in a future release unless native access is enabled.*"),
+            // todo remove when https://redhat.atlassian.net/browse/QUARKUS-9314 is fixed
+            Pattern.compile(".*CycloneDxSbomGenerator] Failed to resolve the effective model of the bundled component.*"),
     }),
     // Quarkus is not being gratefully shutdown in Windows when running in Dev mode.
     // Reported by https://github.com/quarkusio/quarkus/issues/14647.
@@ -226,7 +228,7 @@ public enum WhitelistLogLines {
             // GH Actions runners are sometimes slow
             Pattern.compile("\\[io.ver.cor.imp.BlockedThreadChecker\\] (vertx-blocked-thread-checker) Thread.*has been blocked for.*"),
     });
-    
+
     // Depending to the OS and also on the Quarkus extensions, the Native build might print some warnings about duplicate entries
     private static final Pattern COMMON_SLF4J_API_DEPENDENCY_TREE = Pattern.compile(".*org.slf4j:slf4j-api:jar.*");
     private static final Pattern COMMON_SLF4J_JBOSS_LOGMANAGER_DEPENDENCY_TREE = Pattern.compile(".*org.jboss.slf4j:slf4j-jboss-logmanager:jar.*");
