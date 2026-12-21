@@ -94,7 +94,8 @@ public class ArtifactGeneratorTest {
             "kafka-client",
             "narayana-jta",
             "oidc",
-            "opentelemetry",
+            // Enable opentelemetry when https://github.com/quarkusio/quarkus/issues/58722 is fixed
+            //"opentelemetry",
             "quarkus-quartz", // "quartz" is ambiguous with org.apache.camel.quarkus:camel-quarkus-quartz
             "reactive-pg-client",
             "resteasy-client",
@@ -154,7 +155,8 @@ public class ArtifactGeneratorTest {
             "smallrye-jwt",
             "smallrye-jwt-build",
             "smallrye-openapi",
-            "opentelemetry",
+            // Enable opentelemetry when https://github.com/quarkusio/quarkus/issues/58722 is fixed
+            //"opentelemetry",
             "messaging",
             // https://github.com/quarkusio/quarkus/issues/23383
 //            "smallrye-reactive-messaging-amqp",
@@ -196,7 +198,8 @@ public class ArtifactGeneratorTest {
             "mailer",
             "narayana-jta",
             "oidc",
-            "opentelemetry",
+            // Enable opentelemetry when https://github.com/quarkusio/quarkus/issues/58722 is fixed
+            //"opentelemetry",
             "quarkus-quartz",
             "reactive-pg-client",
             "scheduler",
@@ -248,7 +251,8 @@ public class ArtifactGeneratorTest {
             "smallrye-jwt",
             "smallrye-jwt-build",
             "smallrye-openapi",
-            "opentelemetry",
+            // Enable opentelemetry when https://github.com/quarkusio/quarkus/issues/58722 is fixed
+            //"opentelemetry",
             "messaging",
             // https://github.com/quarkusio/quarkus/issues/23383
 //            "smallrye-reactive-messaging-amqp",
@@ -273,7 +277,8 @@ public class ArtifactGeneratorTest {
             "jdbc-postgresql",
             "jdbc-mysql",
             "quarkus-smallrye-graphql",
-            "opentelemetry",
+            // Enable opentelemetry when https://github.com/quarkusio/quarkus/issues/58722 is fixed
+            //"opentelemetry",
             // the above is explained there: https://github.com/quarkus-qe/quarkus-startstop/pull/594#discussion_r2354539902
             "langchain4j-core",
             "langchain4j-openai",
